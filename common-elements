@@ -1,0 +1,22 @@
+class Solution {
+  public:
+    vector<int> commonElements(vector<int> &a, vector<int> &b) {
+        int m=a.size(),n=b.size();
+        vector<int>c;
+        sort(a.begin(),a.end());
+        sort(b.begin(),b.end());
+        int i=0,j=0;
+        while(i<m && j<n){
+            if(a[i]==b[j]){
+                c.push_back(a[i]);
+                i++;
+                j++;
+            }
+            else if(a[i]<b[j]) i++;
+            else j++;
+        }
+        
+        return c;
+        
+    }
+};
