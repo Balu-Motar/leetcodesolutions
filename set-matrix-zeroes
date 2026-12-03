@@ -1,0 +1,55 @@
+class Solution {
+public:
+    void setZeroes(vector<vector<int>>& arr) {
+        int m=arr.size();
+        int n =arr[0].size();
+
+                // method1
+        // vector<vector<int>>copy=arr;
+        // for(int i=0;i<m;i++){
+        //     for(int j=0;j<n;j++){
+        //         if(copy[i][j]==0){
+        //             //set ith row to zero
+        //             for(int col=0;col<n;col++){
+        //                 arr[i][col]=0;
+        //             }
+
+        //              //set jth row to zero
+        //             for(int row=0;row<m;row++){
+        //                 arr[row][j]=0;
+        //             }
+
+        //         }
+        //     }
+        // }
+
+    vector<bool>rows(m,false);
+     vector<bool>colms(n,false);
+
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+                if(arr[i][j]==0){
+                  rows[i]=true;
+                  colms[j]=true;
+                }
+            }
+        }
+
+        for(int i=0;i<rows.size();i++){
+            if(rows[i]==true){
+                for(int j=0;j<n;j++){
+                    arr[i][j]=0;
+                }
+            }
+        }
+
+        for(int j=0;j<colms.size();j++){
+            if(colms[j]==true){
+                for(int i=0;i<m;i++){
+                    arr[i][j]=0;
+                }
+            }
+        }
+        
+    }
+};
