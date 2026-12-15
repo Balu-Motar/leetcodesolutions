@@ -1,0 +1,78 @@
+#include <algorithm>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+void fact(int n,vector<int>&num){
+        for(int i=1;i*i<=n;i++){
+        if(n%i==0){
+            num.push_back(i);
+            if(i!=n/i) num.push_back(n/i);
+
+        }
+        
+    }
+}
+
+int main()
+{
+    int m,n;
+    cout<<"Enter Two numbers :"<<endl;
+    cin>>m>>n;
+    vector<int>num1;
+    vector<int>num2;
+    vector<int>ans;
+    fact(m,num1);
+    fact(n,num2);
+    int x=num1.size();
+    int y=num2.size();
+
+    sort(num1.begin(), num1.end());
+    sort(num2.begin(), num2.end());
+    int i=0,j=0;
+    while(i<x && j<y){
+        if(num1[i]==num2[j]){
+            ans.push_back(num1[i]);
+            i++;
+            j++;
+            
+        }
+        else if(num1[i]<num2[j]){
+            i++;
+        }
+        else j++;
+    }
+    
+    int hcf=ans.back();
+   
+    
+    cout<<"hcf is : "<<hcf;
+
+}
+---------------------------------------------------------------------------------------------------------
+  m2
+  #include <algorithm>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int hcf(int a,int b){
+    for(int i= min(a,b);i>=1;i--){
+        if(a%i ==0 && b%i==0) return i;
+    }
+    return 1;
+}
+
+int main()
+{
+    int m,n;
+    cout<<"Enter Two numbers :"<<endl;
+    cin>>m>>n;
+    
+    
+    int hcfa=hcf(m,n);
+   
+    
+    cout<<"hcf is : "<<hcfa;
+
+}
