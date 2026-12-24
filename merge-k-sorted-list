@@ -1,0 +1,40 @@
+class Solution {
+public:
+       ListNode* merge(ListNode* list1, ListNode* list2) {
+        ListNode*dummy=new ListNode(-1);
+        ListNode* ptr1=list1;
+        ListNode* ptr2=list2;
+        ListNode* k=dummy;
+        
+        while(ptr1!=NULL && ptr2!=NULL){
+            if(ptr1->val<=ptr2->val){
+                k->next=ptr1;
+                ptr1=ptr1->next;
+            }
+            else{
+                k->next=ptr2;
+                ptr2=ptr2->next;
+            }
+            k=k->next;
+        }
+        if(ptr1==NULL) k->next=ptr2;
+        else k->next=ptr1;
+
+        // ListNode* head = dummy->next;
+        // delete dummy; // Frees the dummy node memory
+        // return head;
+        return dummy->next;
+    }
+    ListNode* mergeKLists(vector<ListNode*>& arr) {
+        if(arr.size()==0) return NULL;
+        while(arr.size()>1){
+            ListNode*a=arr[arr.size()-1];
+            arr.pop_back();
+            ListNode*b=arr[arr.size()-1];
+            arr.pop_back();
+            ListNode*c=merge(a,b);
+            arr.push_back(c);
+        }
+        return arr[0];
+    }
+};
