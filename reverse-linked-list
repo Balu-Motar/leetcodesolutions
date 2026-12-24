@@ -14,9 +14,9 @@ public:
         if(head==NULL || head->next==NULL) return head;
         ListNode*curr=head;
         ListNode*prev=NULL;
-        ListNode*fwd=head->next;
+        
         while(curr!=NULL){
-            fwd=curr->next;
+            ListNode*fwd=curr->next;
             curr->next=prev;
             prev=curr;
             curr=fwd;
