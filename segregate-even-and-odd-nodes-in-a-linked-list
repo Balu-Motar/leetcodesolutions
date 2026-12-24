@@ -1,0 +1,39 @@
+/* Structure of Linked List Node
+class Node {
+  public:
+    int data;
+    Node* next;
+
+    Node(int val) {
+        data = val;
+        next = nullptr;
+    }
+}; */
+class Solution {
+  public:
+    Node* divide(Node* head) {
+        // code here
+        if(head==NULL || head->next==NULL) return head;
+        Node*dummy1=new Node(-1);
+        Node*dummy2=new Node(-1);
+        Node*t1=dummy1;
+        Node*t2=dummy2;
+        Node*temp=head;
+        while(temp!=NULL){
+            if(temp->data%2==0){
+                t1->next=temp;
+                t1=temp;
+            }
+            else
+            {
+                t2->next=temp;
+                t2=temp;
+            }
+            temp=temp->next;
+        }
+        t1->next=NULL;
+        t2->next=NULL;
+        t1->next=dummy2->next;
+        return dummy1->next;
+    }
+};
