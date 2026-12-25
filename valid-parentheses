@@ -1,0 +1,27 @@
+class Solution {
+public:
+    bool isValid(string s) {
+        if (s.size() % 2 == 1) return false;
+        
+        stack<char> ans;
+        for (char ch : s) {
+            if (ch == '(' || ch == '{' || ch == '[') {
+                ans.push(ch);
+            } else {
+                if (ans.empty()) return false;
+                
+                if (ch == ')' && ans.top() == '(') {
+                    ans.pop();
+                } else if (ch == ']' && ans.top() == '[') {
+                    ans.pop();
+                } else if (ch == '}' && ans.top() == '{') {
+                    ans.pop();
+                } else {
+                    return false;
+                }
+            }
+        }
+        
+        return ans.empty();
+    }
+};
