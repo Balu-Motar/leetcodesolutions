@@ -1,0 +1,30 @@
+class Solution {
+  public:
+   Node* reverseList(Node* head) {
+       if(head==NULL || head->next==NULL) return head;
+       Node*curr=head;
+       Node*prev=NULL;
+
+       while(curr!=NULL){
+           Node*fwd=curr->next;
+           curr->next=prev;
+           prev=curr;
+           curr=fwd;
+       }
+       return prev;
+   }
+  
+    Node* reverseCircular(Node* head) {
+        // code here
+        Node*temp=head;
+        while(temp->next!=head){
+            temp=temp->next;
+        }
+        Node*b=temp;
+        temp->next=NULL;
+        Node*a=reverseList(head);
+        head->next=temp;
+        return b;
+        
+    }
+};
