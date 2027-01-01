@@ -1,0 +1,29 @@
+class Solution {
+public:
+    int countStudents(vector<int>& students, vector<int>& sandwiches) {
+        queue<int>q; 
+        stack<int>st; 
+
+        for(int i=0;i<students.size();i++){
+            q.push(students[i]);
+            // st.push(sandwiches[i]);
+        }
+int i=0,rot=0;
+        while(q.size()!=0 && rot<q.size()){
+            if(q.front()==sandwiches[i]){
+                q.pop();
+                
+                // sandwiches.erase(sandwiches.begin());
+                rot=0;
+                i++;
+            }
+            else{
+                q.push(q.front());
+                q.pop();
+                rot++;
+            }
+        }
+        return q.size();
+
+    }
+};
